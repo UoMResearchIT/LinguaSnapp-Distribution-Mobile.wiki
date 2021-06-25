@@ -42,7 +42,7 @@ package="uk.ac.manchester.linguasnappdist"
 <string>2.0.0</string>
 ```
 
-**LaunchScreen.storyboard** -- iOS launch screen layout. The only thing you will need to change here is the background colour so that it matches the colour theme of the app. The values to change are the `backgroundColor` and `tintColor` tags, specifically the red, green and blur (RGB) components. Unfortunately, this file requires them to be specified as percentages. If you have a hex code, type it into Google to find various tools that can give you this information.
+**LaunchScreen.storyboard** -- iOS launch screen layout. The only thing you will need to change here is the background colour so that it matches the colour theme of the app. The values to change are the `backgroundColor` and `tintColor` tags, specifically the red, green and blue (RGB) components. Unfortunately, this file requires them to be specified as percentages. If you have a hex code, type it into Google to find various tools that can give you this information.
 
 **strings.xml** -- Android-specific string resources including the `app_name` which will appear under the icon on the Android app drawer.
 
