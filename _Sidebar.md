@@ -1,7 +1,7 @@
 * [Home](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki)
 * [Overview](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Overview)
-* Legacy
-  * [Installation]()
-* Current
-  * [Installation]()
-  * [Customisation]()
+* Legacy Version _(1.x)_
+  * [Installation](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Installation-(v1.x))
+* Current Version _(2.x)_
+  * [Installation](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Installation-(v2.x))
+  * [Customisation](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Customisation-(v1.x))
