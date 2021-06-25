@@ -1,4 +1,4 @@
-<img src="images/uom_square_256.png" width="256">
+<img src="images/uom_square_256.png" width="256" align="center">
 
 This is the home of documentation for the distributable version of the LinguaSnapp mobile app.
 
