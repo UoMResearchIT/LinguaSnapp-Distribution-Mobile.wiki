@@ -56,9 +56,44 @@ If a new launch icon and splash screen is required then the design should be add
 1. Apple App Store and Google Play have their own criteria for submitting apps which will have to be fulfilled before they are published. These include a variety of screenshots, cover blurb, rating details etc. It is the responsibility of the submitter to provide these.
 
 # Creating iOS Certificates and p12 Files on Windows
+The host institution’s IT department may already be able to create certificates and profiles if they have an Apple Developer account. These instructions are here for those that are not able to. PhoneGap Build requires a provisioning profile and a ‘p12’ file. An Apple Developer certificate is required for both these.
+
+iOS certificates can be created on Windows, no need for a Mac. This has been tested on a 64-bit version of Windows, it may not work on a 32-bit version.
+
+1. Install OpenSSL (Win 64) and go to the Command Prompt.
+1. `cd c:\OpenSSL-Win64\cert`
+1. `set RANDFILE=C:\OpenSSL-Win64\cert\.rnd`
+1. `set OPENSSL_CONF=C:\OpenSSL-Win64\bin\openssl.cfg`
+1. For a development certificate
+  1. `..\bin\openssl req -nodes -newkey rsa:2048 -keyout private_key.key -out cer_sign_request.csr`
+  1. Important to remember the password!
+  1. Get the development cert from Apple Developer site by uploading the certificate request just created.
+1. For a distribution certificate:
+  1. Repeat step 5 but make sure the certificate downloaded is for Distribution, and name it differently from the development certificate. Remember to call the files produces in 7 and 8 by a different name (e.g. ios_distribution.cer).
+1. `..\bin\openssl x509 -in ios_development.cer -inform DER -out ios_development.pem -outform PEM`
+1. `..\bin\openssl pkcs12 -export -inkey private_key.key -in ios_development.pem -out ios_development.p12`
+
+PhoneGap Build requires the p12 file. It also requires a provisioning profile which is also got from Apple Developer site (requires the cert first!). PhoneGap Build’s password for unlocking the build should be the same as entered in step 5.
 
 # Creating Android Certificates on Windows
+Install the Java JDK and go to the command prompt.
+`keytool -genkey -v -keystore <keystore_name>.keystore -alias <alias_name> -keyalg RSA -keysize 2048 -validity 10000`
+
+Remember the passwords, they will be used on PhoneGap Build. **Save the keystore file somewhere safe along with the password. If you lose the keystore or its password then you will not be able to update your app on the Google Play Store!**
 
 # Changing Descriptors and Descriptor Values
+The descriptors and descriptor values in the mobile app must match those in the webservice’s database, otherwise the webservice will not be able to find the correct record to create. After the initial release of the mobile app it is important to never delete or change any of the existing descriptors or values when making another release, as not every user will update the app, and so will still be trying to use the old values.
+
+If only the descriptor values are to be changed (not the descriptors themselves) then open the **populateDB.js** file in the **scripts/data** folder and go to the “**descriptor_values**” property within the **descriptorData** object (about line 55). The **id** attribute should be unique and the **descriptor_id** attribute should be the same as the **id** attribute for the associated descriptor (e.g. the **id** of the Alphabet descriptor is 2, so therefore the **descriptor_id** of all alphabet values should be 2).  The value_code should be unique and should match the code within the webservice’s database. It should start with the 2 characters of the descriptor’s code. **sequence_no** is a number that determines the position this value appears on the drop-down list. **active** determines whether this value should be shown on the drop-down list, and is a way of removing the value from selection without actually deleting it from the app.
+
+It is not recommended to change or add any descriptors.  However if they are to be changed then this requires the assistance of a JavaScript and HTML programmer. First go to the “**descriptors**” property within the **descriptorData** object. Change the entries in the table to match those within the webservice’s database. The **id** attribute must be unique and the **code** attribute must match that within the other database. The **other, multi-select** and **if_yes_display** attributes are currently ignored. The programmer will need to find the app’s entry box for the descriptor to remove/change in the **index.html** file within the root directory. They are mostly <select> tags, and the <label> for the <select> is the displayed prompt. The name of the <select> should be noted prior to deletion/change, and that name should then be searched for in the JavaScript in the **scripts/presentation** directory and also the **scripts/business** directory. The programmer should be able to work out from the code and comments how to change the code to display and record the new descriptor.  A full explanation is beyond the scope of this document.   
 
 # Extra Steps for a New Release after the Initial Launch
+These are extra checks to make if releasing a new version after the initial launch of LinguaSnapp.
+1. If there are database changes for the mobile app itself then make it in **scripts/data/populateDB.js**. 
+  1. If all that is changing is adding/updating a descriptor value then just update the version number at the top of the same file. This will do the insert/update fine.
+  1. If the structure of any table needs to change (i.e. create/alter type statements) then also set the value of the hidden input labelled ‘rebuild’ in index.html to ‘yes’. Note: this deletes any existing tables (and data) and completely rebuilds, so a warning on the App Store’s release text might be useful.
+1. Look in **scripts/data/config.js** and make sure that the app is pointing at the correct server (the location is defined in a property of the class near the top of the page).
+1. Look in **index.html** and make sure that the hidden input labelled ‘mobile’ is set to ‘yes’.
+1. Update the version number in the **config.xml** file and if necessary the **scripts/data/populateDB.js** file (in the source code). Note: These two version numbers refer to different things: In **config.xml** this is the version number that appears on the app stores. In **populateDB.js** this is the API version. They don’t have to be in synchrony. If the populateDB version is updated then remember to update the webservice to check for this version number too.
+1. Zip up the source files then upload to PhoneGap Build and compile the app for Android and iOS. This now uses PhoneGap version cli-5.2.0, so is probably the best version to compile it with. However if you have time update to the latest version of PhoneGap – but test for breaking changes.
