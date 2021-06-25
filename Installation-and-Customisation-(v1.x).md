@@ -64,12 +64,12 @@ iOS certificates can be created on Windows, no need for a Mac. This has been tes
 1. `cd c:\OpenSSL-Win64\cert`
 1. `set RANDFILE=C:\OpenSSL-Win64\cert\.rnd`
 1. `set OPENSSL_CONF=C:\OpenSSL-Win64\bin\openssl.cfg`
-1. For a development certificate
-  1. `..\bin\openssl req -nodes -newkey rsa:2048 -keyout private_key.key -out cer_sign_request.csr`
-  1. Important to remember the password!
-  1. Get the development cert from Apple Developer site by uploading the certificate request just created.
-1. For a distribution certificate:
-  1. Repeat step 5 but make sure the certificate downloaded is for Distribution, and name it differently from the development certificate. Remember to call the files produces in 7 and 8 by a different name (e.g. ios_distribution.cer).
+1. **For a development certificate**
+    1. `..\bin\openssl req -nodes -newkey rsa:2048 -keyout private_key.key -out cer_sign_request.csr`
+    1. Important to remember the password!
+    1. Get the development cert from Apple Developer site by uploading the certificate request just created.
+1. **For a distribution certificate**
+    1. Repeat step 5 but make sure the certificate downloaded is for Distribution, and name it differently from the development certificate. Remember to call the files produces in 7 and 8 by a different name (e.g. ios_distribution.cer).
 1. `..\bin\openssl x509 -in ios_development.cer -inform DER -out ios_development.pem -outform PEM`
 1. `..\bin\openssl pkcs12 -export -inkey private_key.key -in ios_development.pem -out ios_development.p12`
 
@@ -91,8 +91,8 @@ It is not recommended to change or add any descriptors.  However if they are to 
 # Extra Steps for a New Release after the Initial Launch
 These are extra checks to make if releasing a new version after the initial launch of LinguaSnapp.
 1. If there are database changes for the mobile app itself then make it in **scripts/data/populateDB.js**. 
-  1. If all that is changing is adding/updating a descriptor value then just update the version number at the top of the same file. This will do the insert/update fine.
-  1. If the structure of any table needs to change (i.e. create/alter type statements) then also set the value of the hidden input labelled ‘rebuild’ in index.html to ‘yes’. Note: this deletes any existing tables (and data) and completely rebuilds, so a warning on the App Store’s release text might be useful.
+    1. If all that is changing is adding/updating a descriptor value then just update the version number at the top of the same file. This will do the insert/update fine.
+    1. If the structure of any table needs to change (i.e. create/alter type statements) then also set the value of the hidden input labelled ‘rebuild’ in index.html to ‘yes’. Note: this deletes any existing tables (and data) and completely rebuilds, so a warning on the App Store’s release text might be useful.
 1. Look in **scripts/data/config.js** and make sure that the app is pointing at the correct server (the location is defined in a property of the class near the top of the page).
 1. Look in **index.html** and make sure that the hidden input labelled ‘mobile’ is set to ‘yes’.
 1. Update the version number in the **config.xml** file and if necessary the **scripts/data/populateDB.js** file (in the source code). Note: These two version numbers refer to different things: In **config.xml** this is the version number that appears on the app stores. In **populateDB.js** this is the API version. They don’t have to be in synchrony. If the populateDB version is updated then remember to update the webservice to check for this version number too.
