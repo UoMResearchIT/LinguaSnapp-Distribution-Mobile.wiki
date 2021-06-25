@@ -3,5 +3,5 @@
 * Legacy
   * [Installation]()
 * Current
-  * [Intallation]()
+  * [Installation]()
   * [Customisation]()
