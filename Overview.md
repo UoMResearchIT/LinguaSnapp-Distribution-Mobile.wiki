@@ -1,3 +1,7 @@
+<p align="center">
+<img src="images/logo.png" width="320"/>
+</p>
+
 LinguaSnapp is a project originally based at the University of Manchester (UoM) which crowdsources photographs of signs, posters and leaflets in more than one language from around Manchester. This data was then be used to produce a ‘linguistic landscape’ of the city.  This app is the original mobile app slightly altered for distribution to other institutions. The alterations consist of changes to endpoints, authentication mechanisms and legal documents, which had originally used UoM’s own in-house systems and policies.
 
 LinguaSnapp consists of 3 linked pieces of software; a mobile app (Android and iOS) for taking the pictures and recording accompanying description information, a webservice for managing the uploading of these pictures and a web application for searching and displaying this information on an interactive map. The web application also contains administrative pages for editing the data, publishing the images to the website and managing the mobile app users.
