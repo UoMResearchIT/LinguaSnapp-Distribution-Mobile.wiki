@@ -4,8 +4,10 @@
 
 This is the home of documentation for the distributable version of the LinguaSnapp mobile app.
 
-It is distributed under the **TBC** license and can be customised and sub-licensed at no cost by licensees as long as acknowledgement is made to the source code as Intellectual Property owned by The University of Manchester.
+## License
+The intellectual property of this source code is owned by The University of Manchester. If you want to negotiate a license to use this software, please contact the Multilingual Manchester team (mlm@manchester.ac.uk).
 
+## Contributing
 Pull requests are welcome, so please fork and feed your improvements back into this repository.
 
 ## Versions
