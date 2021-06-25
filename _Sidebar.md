@@ -5,3 +5,4 @@
 * Current Version _(2.x)_
   * [Installation](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Installation-(v2.x))
   * [Customisation](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Customisation-(v2.x))
+  * [Packaging](https://github.com/UoMResearchIT/LinguaSnapp-Distribution-Mobile/wiki/Packaging)
