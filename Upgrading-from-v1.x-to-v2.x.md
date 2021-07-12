@@ -1,0 +1,3 @@
+As v2.x of LinguaSnapp is a complete rebuild in a different software framework, there is no incremental upgrade procedure. Instead, you will need to  use `git` to pull the latest commit on the master branch to your local machine and then follow the steps in the v2.x installation and customisation pages to produce the new version of the mobile app.
+
+**The web app, service and database are all unchanged so these do not need to be upgraded. The upgrade is only necessary for the mobile app.**
